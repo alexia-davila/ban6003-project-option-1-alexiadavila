@@ -1,0 +1,33 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique movie identifier,Movies,Retained as primary key,No duplicate IDs
+tmdbId,int64,TMDB movie identifier,Movies,Retained from source,"Identifier, not a predictor"
+imdb_id,str,IMDb movie identifier,Movies,Retained from source,"Identifier, not a predictor"
+title,str,Movie title,Movies,Retained from source,Used for identification
+original_title,str,Original title of the movie,Movies,Retained from source,May differ from movie title
+original_language,str,Original language of the movie,Movies,Retained from source,Not used in initial model
+release_date,str,Movie release date,Movies,Date field,Used to identify release year
+runtime,float64,Movie length in minutes,Movies,Retained from source,Selected predictor
+budget,int64,Movie production budget,Movies,Zero values treated as missing for modeling,156 zero budgets among eligible movies
+revenue,float64,Movie revenue,Movies,Retained from source,Excluded to avoid data leakage
+popularity,float64,Movie popularity score,Movies,Retained from source,Potential data leakage
+vote_average,float64,Average TMDB vote rating,Movies,Retained from source,Potential data leakage
+vote_count,float64,Number of TMDB votes,Movies,Retained from source,Potential data leakage
+genres,str,Movie genre information,Movies,Original genre field,Used to derive genre variables
+production_companies,str,Companies involved in movie production,Movies,Retained from source,Not used in initial model
+production_countries,str,Countries involved in movie production,Movies,Retained from source,Not used in initial model
+adult,bool,Adult content indicator,Movies,Retained from source,Not used in initial model
+status,str,Movie release or production status,Movies,Retained from source,2 missing values
+genres_list,str,List of movie genres,Movies,Derived from genre information,35 missing values
+primary_genre,str,Primary movie genre,Movies,Derived from genre information,Selected predictor; encoded for modeling
+release_year,int64,Year the movie was released,Movies,Extracted from release date,Selected predictor
+user_rating_mean,float64,Average audience rating,Ratings,Mean rating grouped by movieId,57 missing values; target leakage
+user_rating_count,float64,Total number of user ratings,Ratings,Count grouped by movieId,57 missing values; used for eligibility
+user_rating_std,float64,Standard deviation of user ratings,Ratings,Standard deviation grouped by movieId,3099 missing values; excluded from model
+first_rating_date,datetime64[us],Earliest user rating date,Ratings,Earliest rating date per movie,57 missing values
+last_rating_date,datetime64[us],Most recent user rating date,Ratings,Latest rating date per movie,57 missing values
+director,str,Movie director,Credits,Derived from credit information,24 missing values
+top_cast,str,Leading cast members,Credits,Derived from cast information,90 missing values
+keywords_list,str,Keywords associated with the movie,Keywords,Combined movie keyword information,761 missing values
+has_revenue,Int64,Indicator of reported positive revenue,Movies,Derived from revenue,Excluded to avoid data leakage
+rating_target_eligible,bool,Indicates eligibility for the rating target,Ratings,Based on minimum of 20 user ratings,Used to select modeling observations
+high_user_rating,Int64,Binary indicator of high audience rating,Ratings,Based on average rating of 3.75 or higher,Target variable; 7782 undefined values
